@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iFund Lion Global Financial Ltd.</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #285680;
+      }
+      .container {
+        width: calc(100% - 32px);
+        max-width: 1150px;
+        margin: auto;
+        padding: 16px;
+      }
+      h1 {
+        color: #fff;
+        display: block;
+        font-family: "Noto Sans HK", sans-serif;
+        font-size: 24px;
+        line-height: 26px;
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+      .slideshow-container {
+        width: 100%;
+        height: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      .slides {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 1s ease;
+      }
+      .slide {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* gap: 16px; */
+        background: #ccdcec;
+      }
+      .slide img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 85dvh;
+        object-fit: contain;
+      }
+      .prev,
+      .next {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        width: auto;
+        padding: 16px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.6s ease;
+        user-select: none;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+      .prev {
+        left: 0;
+        border-radius: 0 3px 3px 0;
+      }
+      .next {
+        right: 0;
+        border-radius: 3px 0 0 3px;
+      }
+      .slides {
+        touch-action: pan-y;
+        user-select: none;
+        cursor: grab;
+      }
+      .slides.dragging {
+        cursor: grabbing;
+      }
+      .slide img {
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>iFund Lion Global Financial Ltd.</h1>
+      <div class="slideshow-container">
+        <div class="slides">
+          <!-- Duplicate the last slide at the start -->
+          <div class="slide">
+            <img src="./images/web04.png" alt="Image 11" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner01.jpg" alt="Image 1" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner02.jpg" alt="Image 2" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner03.jpg" alt="Image 3" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner04.webp" alt="Image 4" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner05.webp" alt="Image 5" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner06.webp" alt="Image 6" />
+          </div>
+          <div class="slide">
+            <img src="./images/banner07.jpg" alt="Image 7" />
+          </div>
+          <div class="slide">
+            <img src="./images/web1.png" alt="Image 8" />
+          </div>
+          <div class="slide">
+            <img src="./images/web2.png" alt="Image 9" />
+          </div>
+          <div class="slide">
+            <img src="./images/web3.png" alt="Image 10" />
+          </div>
+          <div class="slide">
+            <img src="./images/web4.png" alt="Image 11" />
+          </div>
+          <!-- Duplicate the first slide at the end -->
+          <div class="slide">
+            <img src="./images/banner01.jpg" alt="Image 1" />
+          </div>
+        </div>
+        <a class="prev" onclick="changeSlide(-1)">❮</a>
+        <a class="next" onclick="changeSlide(1)">❯</a>
+      </div>
+    </div>
+
+    <script>
+      let slideIndex = 1;
+      const slides = document.querySelector(".slides");
+      const totalSlides = document.querySelectorAll(".slide").length;
+      let wrapTimer;
+
+      function setPosition(animate, offsetPx = 0) {
+        slides.style.transition = animate ? "transform 1s ease" : "none";
+        slides.style.transform = `translateX(calc(${-slideIndex * 100}% + ${offsetPx}px))`;
+      }
+
+      // Jump from a duplicated edge slide to the matching real slide (no animation)
+      function wrap() {
+        clearTimeout(wrapTimer);
+        if (slideIndex <= 0) slideIndex = totalSlides - 2;
+        else if (slideIndex >= totalSlides - 1) slideIndex = 1;
+        else return;
+        setPosition(false);
+        slides.offsetWidth; // force reflow so the next animation starts from here
+      }
+
+      setPosition(false);
+
+      let slideInterval = setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+
+      function changeSlide(n) {
+        wrap(); // finish any pending loop-around first
+        slideIndex += n;
+        setPosition(true);
+        wrapTimer = setTimeout(wrap, 1000);
+        resetInterval();
+      }
+
+      function resetInterval() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+          changeSlide(1);
+        }, 5000);
+      }
+
+      // Drag (mouse) and swipe (touch) support
+      let dragStartX = 0;
+      let dragDX = 0;
+      let dragging = false;
+
+      slides.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        wrap();
+        dragging = true;
+        dragStartX = e.clientX;
+        dragDX = 0;
+        clearInterval(slideInterval);
+        slides.setPointerCapture(e.pointerId);
+        slides.classList.add("dragging");
+      });
+
+      slides.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragDX = e.clientX - dragStartX;
+        setPosition(false, dragDX);
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        slides.classList.remove("dragging");
+        if (dragDX < -50) {
+          changeSlide(1); // dragged left
+        } else if (dragDX > 50) {
+          changeSlide(-1); // dragged right
+        } else {
+          setPosition(true); // not far enough: snap back
+          resetInterval();
+        }
+      }
+
+      slides.addEventListener("pointerup", endDrag);
+      slides.addEventListener("pointercancel", endDrag);
+    </script>
+  </body>
+</html>
