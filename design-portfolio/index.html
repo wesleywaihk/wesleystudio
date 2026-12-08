@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design Portfolio - Wesley Studio</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <style>
+      :root {
+        --primary: #285680;
+        --primary-dark: #1c3d5c;
+        --primary-light: #e9f0f7;
+        --text: #2b2b2b;
+        --muted: #666;
+        --bg: #f7f9fb;
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      a {
+        color: var(--primary);
+      }
+
+      /* Header */
+      header {
+        background: var(--primary);
+        color: #fff;
+        text-align: center;
+        padding: 64px 20px 56px;
+      }
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      header p {
+        margin: 0 auto;
+        max-width: 560px;
+        opacity: 0.85;
+      }
+
+      /* Project grid */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .project {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(40, 86, 128, 0.08);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .project:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(40, 86, 128, 0.16);
+      }
+
+      .project img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        background: var(--primary-light);
+      }
+
+      .project-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 20px 22px 24px;
+      }
+      .project h2 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      .project p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        flex: 1;
+      }
+
+      .project .btn {
+        align-self: flex-start;
+        padding: 8px 18px;
+        border: 1px solid var(--primary);
+        border-radius: 999px;
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .project .btn:hover,
+      .project .btn:focus-visible {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 24px 20px;
+        background: var(--primary-dark);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.85rem;
+      }
+      footer a {
+        color: #fff;
+      }
+
+      @media (max-width: 600px) {
+        .projects {
+          grid-template-columns: 1fr;
+        }
+        header {
+          padding: 44px 20px 40px;
+        }
+        header h1 {
+          font-size: 1.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Design Portfolio</h1>
+      <p>A selection of archived design and web projects.</p>
+    </header>
+
+    <main>
+      <div class="projects">
+        <!--
+          Project card template:
+          1. title  -> <h2>
+          2. description -> <p>
+          3. photo -> <img src="..." alt="...">
+          4. url (optional) -> <a class="btn"> — delete the <a> line if there is no link
+        -->
+
+        <article class="project">
+          <img
+            src="./images/ef.png"
+            alt="Elaine Floral preview"
+            loading="eager"
+          />
+          <div class="project-body">
+            <h2>Elaine Floral 懿德花藝</h2>
+            <p>
+              Corporate identity and digital design project for
+              <strong>Elaine Floral（懿德花藝）</strong>, a boutique personal
+              floral studio offering bridal bouquets, wedding and banquet
+              florals, custom arrangements, and event styling.
+            </p>
+            <ul>
+              <li>
+                <strong>Brand Identity:</strong> Established a cohesive visual
+                identity tailored to a personal floral business, paired with
+                custom business card design.
+              </li>
+              <li>
+                <strong>Web Design:</strong> Built a clean portfolio and service
+                website showcasing floral arrangements across categories such as
+                bridal bouquets, wedding banquets, and artistic floral work.
+              </li>
+              <li>
+                <strong>Photo Retouching:</strong> Refined and color-balanced
+                floral photography so arrangement textures, petals, and tones
+                appear vibrant and consistent across print and web.
+              </li>
+            </ul>
+            <a
+              class="btn"
+              href="https://wesleystudio.one/elaine-floral/"
+              target="_blank"
+              rel="noopener"
+              >View Archived Site</a
+            >
+          </div>
+        </article>
+
+        <article class="project">
+          <img
+            src="https://wesleystudio.one/mybee/images/body1.jpg"
+            alt="Mybee Technology Limited"
+            loading="eager"
+          />
+          <div class="project-body">
+            <h2>Mybee Technology Limited</h2>
+            <p>
+              Corporate website design and production for
+              <strong>MYBEE Technology Limited</strong>, built with cutting-edge
+              web technologies of its era such as 3D transformationsto deliver
+              rich visual expression and high interactivity while tackling the
+              steep technical challenge of cross-browser compatibility across
+              legacy and modern browsers.
+            </p>
+
+            <ul>
+              <li>
+                <strong>Brand Element Expansion:</strong> Translated core brand
+                motifs—such as "bees" and "hexagons"—into imaginative layout
+                structures, geometric details, and interactive accents that
+                project a bold, innovative tech identity.
+              </li>
+              <li>
+                <strong>Rich Interactivity:</strong> Paired dynamic motion and
+                interactive transitions with structured corporate messaging to
+                create an engaging experience beyond static company pages.
+              </li>
+              <li>
+                <strong>Cross-Browser Compatibility:</strong> Balanced
+                forward-looking web techniques with careful engineering across
+                older and newer browsers to maintain consistent rendering and
+                smooth performance.
+              </li>
+            </ul>
+
+            <a
+              class="btn"
+              href="https://wesleystudio.one/mybee/"
+              target="_blank"
+              rel="noopener"
+              >View Print Screens</a
+            >
+          </div>
+        </article>
+
+        <article class="project">
+          <img
+            src="https://picsum.photos/seed/project3/800/600"
+            alt="Project Three preview"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h2>Project Three</h2>
+            <p>
+              Short description of the project — the brief, your role, and the
+              outcome.
+            </p>
+            <a
+              class="btn"
+              href="https://example.com"
+              target="_blank"
+              rel="noopener"
+              >View Project</a
+            >
+          </div>
+        </article>
+
+        <article class="project">
+          <img
+            src="https://picsum.photos/seed/project4/800/600"
+            alt="Project Four preview"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h2>Project Four</h2>
+            <p>
+              Short description of the project — the brief, your role, and the
+              outcome.
+            </p>
+            <!-- No URL for this project: link removed -->
+          </div>
+        </article>
+
+        <article class="project">
+          <img
+            src="https://picsum.photos/seed/project5/800/600"
+            alt="Project Five preview"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h2>Project Five</h2>
+            <p>
+              Short description of the project — the brief, your role, and the
+              outcome.
+            </p>
+            <a
+              class="btn"
+              href="https://example.com"
+              target="_blank"
+              rel="noopener"
+              >View Project</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 Wesley Studio &middot; <a href="../index.html">Home</a>
+    </footer>
+  </body>
+</html>
