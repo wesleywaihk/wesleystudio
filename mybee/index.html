@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,6 +12,7 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
+        background: #285680;
       }
       .container {
         width: calc(100% - 32px);
@@ -20,19 +21,20 @@
         padding: 16px;
       }
       h1 {
-        color: #285680;
+        color: #fff;
         display: block;
         font-family: "Noto Sans HK", sans-serif;
         font-size: 24px;
         line-height: 26px;
         font-weight: 700;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
       }
       .slideshow-container {
         width: 100%;
         height: auto;
         position: relative;
         overflow: hidden;
+        border-radius: 8px;
       }
       .slides {
         display: flex;
@@ -42,12 +44,17 @@
       }
       .slide {
         min-width: 100%;
-        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ccdcec;
       }
       .slide img {
+        display: block;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        height: auto;
+        /* max-height: 70dvh; */
+        object-fit: contain;
       }
       .prev,
       .next {
@@ -70,6 +77,18 @@
       .next {
         right: 0;
         border-radius: 3px 0 0 3px;
+      }
+      .slides {
+        touch-action: pan-y;
+        user-select: none;
+        cursor: grab;
+      }
+      .slides.dragging {
+        cursor: grabbing;
+      }
+      .slide img {
+        pointer-events: none;
+        -webkit-user-drag: none;
       }
     </style>
   </head>
@@ -123,63 +142,85 @@
     </div>
 
     <script>
-      let slideIndex = 1
-      const slides = document.querySelector(".slides")
-      const totalSlides = document.querySelectorAll(".slide").length
+      let slideIndex = 1;
+      const slides = document.querySelector(".slides");
+      const totalSlides = document.querySelectorAll(".slide").length;
+      let wrapTimer;
 
-      slides.style.transform = `translateX(${-slideIndex * 100}%)`
+      function setPosition(animate, offsetPx = 0) {
+        slides.style.transition = animate ? "transform 1s ease" : "none";
+        slides.style.transform = `translateX(calc(${-slideIndex * 100}% + ${offsetPx}px))`;
+      }
+
+      // Jump from a duplicated edge slide to the matching real slide (no animation)
+      function wrap() {
+        clearTimeout(wrapTimer);
+        if (slideIndex <= 0) slideIndex = totalSlides - 2;
+        else if (slideIndex >= totalSlides - 1) slideIndex = 1;
+        else return;
+        setPosition(false);
+        slides.offsetWidth; // force reflow so the next animation starts from here
+      }
+
+      setPosition(false);
 
       let slideInterval = setInterval(() => {
-        changeSlide(1)
-      }, 5000)
+        changeSlide(1);
+      }, 5000);
 
       function changeSlide(n) {
-        slides.style.transition = "transform 1s ease"
-        slideIndex += n
-        slides.style.transform = `translateX(${-slideIndex * 100}%)`
-
-        if (slideIndex === 0) {
-          setTimeout(() => {
-            slides.style.transition = "none"
-            slideIndex = totalSlides - 2 // Move to the last real slide
-            slides.style.transform = `translateX(${-slideIndex * 100}%)`
-          }, 1000)
-        } else if (slideIndex === totalSlides - 1) {
-          setTimeout(() => {
-            slides.style.transition = "none"
-            slideIndex = 1 // Move to the first real slide
-            slides.style.transform = `translateX(${-slideIndex * 100}%)`
-          }, 1000)
-        }
-        resetInterval()
+        wrap(); // finish any pending loop-around first
+        slideIndex += n;
+        setPosition(true);
+        wrapTimer = setTimeout(wrap, 1000);
+        resetInterval();
       }
 
       function resetInterval() {
-        clearInterval(slideInterval)
+        clearInterval(slideInterval);
         slideInterval = setInterval(() => {
-          changeSlide(1)
-        }, 5000)
+          changeSlide(1);
+        }, 5000);
       }
 
-      // Touch events for mobile
-      let startX = 0
-      let endX = 0
+      // Drag (mouse) and swipe (touch) support
+      let dragStartX = 0;
+      let dragDX = 0;
+      let dragging = false;
 
-      slides.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX
-      })
+      slides.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        wrap();
+        dragging = true;
+        dragStartX = e.clientX;
+        dragDX = 0;
+        clearInterval(slideInterval);
+        slides.setPointerCapture(e.pointerId);
+        slides.classList.add("dragging");
+      });
 
-      slides.addEventListener("touchmove", (e) => {
-        endX = e.touches[0].clientX
-      })
+      slides.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        dragDX = e.clientX - dragStartX;
+        setPosition(false, dragDX);
+      });
 
-      slides.addEventListener("touchend", () => {
-        if (startX - endX > 50) {
-          changeSlide(1) // Swipe left
-        } else if (endX - startX > 50) {
-          changeSlide(-1) // Swipe right
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        slides.classList.remove("dragging");
+        if (dragDX < -50) {
+          changeSlide(1); // dragged left
+        } else if (dragDX > 50) {
+          changeSlide(-1); // dragged right
+        } else {
+          setPosition(true); // not far enough: snap back
+          resetInterval();
         }
-      })
+      }
+
+      slides.addEventListener("pointerup", endDrag);
+      slides.addEventListener("pointercancel", endDrag);
     </script>
   </body>
 </html>
