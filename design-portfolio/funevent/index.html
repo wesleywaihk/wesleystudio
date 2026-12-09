@@ -119,6 +119,23 @@
       .sample-btn:hover {
         background: #ccdcec;
       }
+      @media (max-width: 768px) {
+        .sample-btn {
+          position: fixed;
+          right: 16px;
+          bottom: 16px;
+          z-index: 10;
+          opacity: 0.7;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          transition:
+            opacity 0.3s ease,
+            background 0.3s ease;
+        }
+        .sample-btn:hover,
+        .sample-btn:active {
+          opacity: 1;
+        }
+      }
     </style>
   </head>
   <body>
