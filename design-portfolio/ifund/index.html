@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mybee Technology Company Website 2012 | Wesley Studio</title>
+    <title>iFund Lion | Global Financial Ltd.</title>
     <style>
       body,
       html {
@@ -47,13 +47,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        /* gap: 16px; */
         background: #ccdcec;
       }
       .slide img {
         display: block;
-        width: 100%;
+        width: auto;
+        max-width: 100%;
         height: auto;
-        /* max-height: 70dvh; */
+        max-height: 85dvh;
         object-fit: contain;
       }
       .prev,
@@ -61,6 +63,7 @@
         cursor: pointer;
         position: absolute;
         top: 50%;
+        transform: translateY(-50%);
         width: auto;
         padding: 16px;
         color: white;
@@ -90,50 +93,91 @@
         pointer-events: none;
         -webkit-user-drag: none;
       }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .header h1 {
+        margin: 0;
+      }
+      .sample-btn {
+        display: inline-block;
+        flex-shrink: 0;
+        padding: 10px 20px;
+        font-family: "Noto Sans HK", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        color: #285680;
+        background: #fff;
+        border-radius: 100px;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
+      .sample-btn:hover {
+        background: #ccdcec;
+      }
+      .sample-btn:hover {
+        background: #ccdcec;
+      }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1>Mybee Technology Company Website 2012</h1>
+      <div class="header">
+        <h1>iFund | Lion Global Financial Ltd.</h1>
+        <a
+          class="sample-btn"
+          href="https://www.ifund.com.hk/zh-hk/"
+          target="_blank"
+          rel="noopener"
+          >View official site</a
+        >
+      </div>
       <div class="slideshow-container">
         <div class="slides">
           <!-- Duplicate the last slide at the start -->
           <div class="slide">
-            <img src="./images/body10.jpg" alt="Image 10" />
+            <img src="./images/web04.png" alt="Image 11" />
           </div>
           <div class="slide">
-            <img src="./images/body1.jpg" alt="Image 1" />
+            <img src="./images/banner01.jpg" alt="Image 1" />
           </div>
           <div class="slide">
-            <img src="./images/body2.jpg" alt="Image 2" />
+            <img src="./images/banner02.jpg" alt="Image 2" />
           </div>
           <div class="slide">
-            <img src="./images/body3.jpg" alt="Image 3" />
+            <img src="./images/banner03.jpg" alt="Image 3" />
           </div>
           <div class="slide">
-            <img src="./images/body4.jpg" alt="Image 4" />
+            <img src="./images/banner04.webp" alt="Image 4" />
           </div>
           <div class="slide">
-            <img src="./images/body5.jpg" alt="Image 5" />
+            <img src="./images/banner05.webp" alt="Image 5" />
           </div>
           <div class="slide">
-            <img src="./images/body6.jpg" alt="Image 6" />
+            <img src="./images/banner06.webp" alt="Image 6" />
           </div>
           <div class="slide">
-            <img src="./images/body7.jpg" alt="Image 7" />
+            <img src="./images/banner07.jpg" alt="Image 7" />
           </div>
           <div class="slide">
-            <img src="./images/body8.jpg" alt="Image 8" />
+            <img src="./images/web1.png" alt="Image 8" />
           </div>
           <div class="slide">
-            <img src="./images/body9.jpg" alt="Image 9" />
+            <img src="./images/web2.png" alt="Image 9" />
           </div>
           <div class="slide">
-            <img src="./images/body10.jpg" alt="Image 10" />
+            <img src="./images/web3.png" alt="Image 10" />
+          </div>
+          <div class="slide">
+            <img src="./images/web4.png" alt="Image 11" />
           </div>
           <!-- Duplicate the first slide at the end -->
           <div class="slide">
-            <img src="./images/body1.jpg" alt="Image 1" />
+            <img src="./images/banner01.jpg" alt="Image 1" />
           </div>
         </div>
         <a class="prev" onclick="changeSlide(-1)">❮</a>

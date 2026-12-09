@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /2010/
+
+Sitemap: https://wesleystudio.one/sitemap.xml
