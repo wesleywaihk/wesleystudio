@@ -1,383 +1,542 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>握り寿司 · Nigiri Sushi Cards</title>
-  <style>
-    :root {
-      --bg: #f6f1e7;
-      --card: #fffdf8;
-      --ink: #2b2420;
-      --muted: #7a6e64;
-      --accent: #b8352b;
-      --line: #e4dccd;
-      --shadow: 0 1px 2px rgba(43, 36, 32, .06), 0 6px 18px rgba(43, 36, 32, .07);
-    }
-    @media (prefers-color-scheme: dark) {
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>握り寿司 · Nigiri Sushi Cards</title>
+    <style>
       :root {
-        --bg: #1c1916;
-        --card: #26221e;
-        --ink: #f1eae0;
-        --muted: #a89c90;
-        --accent: #e0645a;
-        --line: #3a342e;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+        --bg: #f6f1e7;
+        --card: #fffdf8;
+        --ink: #2b2420;
+        --muted: #7a6e64;
+        --accent: #b8352b;
+        --line: #e4dccd;
+        --shadow:
+          0 1px 2px rgba(43, 36, 32, 0.06), 0 6px 18px rgba(43, 36, 32, 0.07);
       }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans TC", "Yu Gothic", system-ui, sans-serif;
-      line-height: 1.5;
-    }
-    header {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 20px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    h1 { margin: 0; font-size: 2rem; letter-spacing: .04em; }
-    h1 small { display: block; font-size: .95rem; color: var(--muted); font-weight: 400; letter-spacing: 0; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .controls label { font-size: .85rem; color: var(--muted); }
-    select, .btn {
-      font: inherit;
-      font-size: .9rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .btn:hover, select:hover { border-color: var(--accent); }
-    .btn:focus-visible, select:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .notice { max-width: 1100px; margin: 0 auto; padding: 0 20px; color: var(--accent); font-size: .9rem; }
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 20px 60px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    @media (min-width: 720px) {
-      main { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    }
-    .media {
-      margin: -18px -18px 6px;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px 14px 0 0;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #fbf6ec, #e9dfcc);
-    }
-    @media (prefers-color-scheme: dark) {
-      .media { background: radial-gradient(circle at 50% 40%, #3a332c, #26221e); }
-    }
-    .media {
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-    .media img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 18px 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: transform .15s ease, border-color .15s ease;
-    }
-    .card:hover { transform: translateY(-2px); }
-    .card.speaking { border-color: var(--accent); }
-    .num { font-size: .75rem; color: var(--muted); letter-spacing: .08em; }
-    .ja {
-      margin: 6px 0 0;
-      font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.9;
-    }
-    .ja rt { font-size: .42em; font-weight: 400; color: var(--muted); letter-spacing: .05em; }
-    .zh { font-size: 1.05rem; }
-    .en { font-size: .95rem; color: var(--muted); }
-    .foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .price { font-weight: 700; font-size: 1.15rem; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .price small { font-size: .7em; color: var(--muted); font-weight: 400; margin-left: 2px; }
-    .speak { display: flex; gap: 4px; }
-    .speak button {
-      font: inherit;
-      font-size: .78rem;
-      min-width: 36px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .speak button:hover { border-color: var(--accent); color: var(--accent); }
-    .speak button[disabled] { opacity: .35; cursor: not-allowed; }
-    .photo { font-size: .78rem; color: var(--muted); text-decoration: none; }
-    .photo:hover { color: var(--accent); text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>握り寿司<small>Nigiri Sushi · 握壽司</small></h1>
-    <div class="controls">
-      <label for="rate">Speed</label>
-      <select id="rate">
-        <option value="0.7">Slow</option>
-        <option value="0.9" selected>Normal</option>
-        <option value="1.1">Fast</option>
-      </select>
-      <button class="btn" id="playAll" type="button">▶ Read all (JA)</button>
-      <button class="btn" id="stop" type="button">■ Stop</button>
-      <a class="btn" href="flashcards.html" style="text-decoration:none">Flash cards →</a>
-    </div>
-  </header>
-  <p class="notice" id="notice" hidden></p>
-  <main id="cards" aria-live="polite"></main>
-
-  <script>
-    const DATA_URL = 'sushi_menu_trilingual.json';
-    const LANGS = {
-      ja: { code: 'ja-JP', label: '日' },
-      zh: { code: 'zh-TW', label: '中' },
-      en: { code: 'en-US', label: 'EN' }
-    };
-
-    const $cards = document.getElementById('cards');
-    const $notice = document.getElementById('notice');
-    const $rate = document.getElementById('rate');
-    const synth = window.speechSynthesis;
-    let items = [];
-    let voices = [];
-
-    function showNotice(msg) {
-      $notice.textContent = msg;
-      $notice.hidden = false;
-    }
-
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    // Build <ruby>. If kanji and reading split into the same number of "・" parts,
-    // annotate each part separately so the reading sits over the right word.
-    function rubyHTML(ja, kana) {
-      if (!ja) return esc(kana); // no kanji name: reading is the name
-      if (!kana || ja === kana) return esc(ja);
-      const jp = ja.split('・'), kp = kana.split('・');
-      if (jp.length > 1 && jp.length === kp.length) {
-        return jp.map((p, i) => `<ruby>${esc(p)}<rt>${esc(kp[i])}</rt></ruby>`).join('・');
-      }
-      return `<ruby>${esc(ja)}<rt>${esc(kana)}</rt></ruby>`;
-    }
-
-    // Text to speak per language. For Japanese, the kana reading avoids misread kanji.
-    function speechText(item, lang) {
-      if (lang === 'ja') return item.name_ja_furigana || item.name_ja;
-      if (lang === 'zh') return item.name_zh_tw;
-      return item.name_en;
-    }
-
-    function pickVoice(code) {
-      const lc = code.toLowerCase();
-      const base = lc.split('-')[0];
-      return voices.find(v => v.lang.toLowerCase().replace('_', '-') === lc)
-          || voices.find(v => v.lang.toLowerCase().startsWith(base))
-          || null;
-    }
-
-    function speak(text, lang, card) {
-      return new Promise(resolve => {
-        if (!synth || !text) return resolve();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = LANGS[lang].code;
-        const v = pickVoice(u.lang);
-        if (v) u.voice = v;
-        u.rate = parseFloat($rate.value);
-        u.onstart = () => card && card.classList.add('speaking');
-        u.onend = u.onerror = () => { card && card.classList.remove('speaking'); resolve(); };
-        synth.speak(u);
-      });
-    }
-
-    // image_url may be a direct image link (used as-is) or a Wikimedia Commons
-    // search page; for a search page, ask the Commons API for the top photo result.
-    const IMG_CACHE = 'sushi-img:';
-
-    function isDirectImage(u) {
-      return /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(u) || /\/\/upload\.wikimedia\.org\//.test(u);
-    }
-
-    function searchTerm(u) {
-      try { return new URL(u).searchParams.get('search'); } catch { return null; }
-    }
-
-    async function commonsSearch(term) {
-      const api = new URL('https://commons.wikimedia.org/w/api.php');
-      Object.entries({
-        action: 'query', format: 'json', origin: '*',
-        generator: 'search', gsrsearch: `filetype:bitmap ${term}`, gsrnamespace: '6', gsrlimit: '5',
-        prop: 'imageinfo', iiprop: 'url|mime', iiurlwidth: '800'
-      }).forEach(([k, v]) => api.searchParams.set(k, v));
-      const r = await fetch(api);
-      const d = await r.json();
-      if (d.error) throw new Error(d.error.code);
-      const pages = Object.values(d.query?.pages || {}).sort((x, y) => x.index - y.index);
-      const hit = pages.find(p => /^image\/(jpeg|png|webp)$/.test(p.imageinfo?.[0]?.mime || ''));
-      return hit ? hit.imageinfo[0].thumburl || hit.imageinfo[0].url : '';
-    }
-
-    async function resolveImage(url) {
-      if (!url) return '';
-      if (isDirectImage(url)) return url;
-      const term = searchTerm(url);
-      if (!term) return '';
-      const cached = localStorage.getItem(IMG_CACHE + term);
-      if (cached !== null) return cached;
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          const found = await commonsSearch(term);
-          localStorage.setItem(IMG_CACHE + term, found);
-          return found;
-        } catch {
-          await new Promise(r => setTimeout(r, 2000)); // API busy / rate limited
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1916;
+          --card: #26221e;
+          --ink: #f1eae0;
+          --muted: #a89c90;
+          --accent: #e0645a;
+          --line: #3a342e;
+          --shadow:
+            0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.25);
         }
       }
-      return ''; // not cached, so a reload tries again
-    }
-
-    function setMedia(fig, src, alt) {
-      if (src) {
-        const img = new Image();
-        img.alt = alt;
-        img.decoding = 'async';
-        img.onload = () => fig.replaceChildren(img);
-        img.onerror = () => { fig.textContent = 'No photo found'; };
-        img.src = src;
-      } else {
-        fig.textContent = 'No photo found';
+      * {
+        box-sizing: border-box;
       }
-    }
-
-    // Resolve one at a time to stay under the Commons API rate limit.
-    async function loadImages() {
-      const figs = $cards.querySelectorAll('.media');
-      for (let i = 0; i < items.length; i++) {
-        const src = await resolveImage(items[i].image_url);
-        setMedia(figs[i], src, `${items[i].name_en} nigiri`);
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          "Hiragino Sans", "Noto Sans JP", "Noto Sans TC", "Yu Gothic",
+          system-ui, sans-serif;
+        line-height: 1.5;
       }
-    }
+      header {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 2rem;
+        letter-spacing: 0.04em;
+      }
+      h1 small {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--muted);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .controls label {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      select,
+      .btn {
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .btn:hover,
+      select:hover {
+        border-color: var(--accent);
+      }
+      .btn:focus-visible,
+      select:focus-visible,
+      .card:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .notice {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+        color: var(--accent);
+        font-size: 0.9rem;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px 20px 60px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      @media (min-width: 720px) {
+        main {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+        }
+      }
+      .media {
+        margin: -18px -18px 6px;
+        aspect-ratio: 16 / 9;
+        border-radius: 14px 14px 0 0;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 40%, #fbf6ec, #e9dfcc);
+      }
+      @media (prefers-color-scheme: dark) {
+        .media {
+          background: radial-gradient(circle at 50% 40%, #3a332c, #26221e);
+        }
+      }
+      .media {
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .media img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+      .card {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 18px 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+      }
+      .card.speaking {
+        border-color: var(--accent);
+      }
+      .num {
+        font-size: 0.75rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .ja {
+        margin: 6px 0 0;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.9;
+      }
+      .ja rt {
+        font-size: 0.42em;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+      }
+      .zh {
+        font-size: 1.05rem;
+      }
+      .en {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .foot {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .price {
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .price small {
+        font-size: 0.7em;
+        color: var(--muted);
+        font-weight: 400;
+        margin-left: 2px;
+      }
+      .speak {
+        display: flex;
+        gap: 4px;
+      }
+      .speak button {
+        font: inherit;
+        font-size: 0.78rem;
+        min-width: 36px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .speak button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .speak button[disabled] {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .photo {
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .photo:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>握り寿司<small>Nigiri Sushi · 握壽司</small></h1>
+      <div class="controls">
+        <label for="rate">Speed</label>
+        <select id="rate">
+          <option value="0.7">Slow</option>
+          <option value="0.9" selected>Normal</option>
+          <option value="1.1">Fast</option>
+        </select>
+        <button class="btn" id="playAll" type="button">▶ Read all (JA)</button>
+        <button class="btn" id="stop" type="button">■ Stop</button>
+        <a class="btn" href="flashcards.html" style="text-decoration: none"
+          >Flash cards →</a
+        >
+      </div>
+    </header>
+    <p class="notice" id="notice" hidden></p>
+    <main id="cards" aria-live="polite"></main>
 
-    function render() {
-      $cards.innerHTML = items.map((it, idx) => `
+    <script>
+      const DATA_URL = "sushi_menu_trilingual.json";
+      const LANGS = {
+        ja: { code: "ja-JP", label: "日" },
+        zh: { code: "zh-TW", label: "中" },
+        en: { code: "en-US", label: "EN" },
+      };
+
+      const $cards = document.getElementById("cards");
+      const $notice = document.getElementById("notice");
+      const $rate = document.getElementById("rate");
+      const synth = window.speechSynthesis;
+      let items = [];
+      let voices = [];
+
+      function showNotice(msg) {
+        $notice.textContent = msg;
+        $notice.hidden = false;
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      // Build <ruby>. If kanji and reading split into the same number of "・" parts,
+      // annotate each part separately so the reading sits over the right word.
+      function rubyHTML(ja, kana) {
+        if (!ja) return esc(kana); // no kanji name: reading is the name
+        if (!kana || ja === kana) return esc(ja);
+        const jp = ja.split("・"),
+          kp = kana.split("・");
+        if (jp.length > 1 && jp.length === kp.length) {
+          return jp
+            .map((p, i) => `<ruby>${esc(p)}<rt>${esc(kp[i])}</rt></ruby>`)
+            .join("・");
+        }
+        return `<ruby>${esc(ja)}<rt>${esc(kana)}</rt></ruby>`;
+      }
+
+      // Text to speak per language. For Japanese, the kana reading avoids misread kanji.
+      function speechText(item, lang) {
+        if (lang === "ja") return item.name_ja_furigana || item.name_ja;
+        if (lang === "zh") return item.name_zh_tw;
+        return item.name_en;
+      }
+
+      function pickVoice(code) {
+        const lc = code.toLowerCase();
+        const base = lc.split("-")[0];
+        return (
+          voices.find((v) => v.lang.toLowerCase().replace("_", "-") === lc) ||
+          voices.find((v) => v.lang.toLowerCase().startsWith(base)) ||
+          null
+        );
+      }
+
+      function speak(text, lang, card) {
+        return new Promise((resolve) => {
+          if (!synth || !text) return resolve();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = LANGS[lang].code;
+          const v = pickVoice(u.lang);
+          if (v) u.voice = v;
+          u.rate = parseFloat($rate.value);
+          u.onstart = () => card && card.classList.add("speaking");
+          u.onend = u.onerror = () => {
+            card && card.classList.remove("speaking");
+            resolve();
+          };
+          synth.speak(u);
+        });
+      }
+
+      // image_url may be a direct image link (used as-is) or a Wikimedia Commons
+      // search page; for a search page, ask the Commons API for the top photo result.
+      const IMG_CACHE = "sushi-img:";
+
+      function isDirectImage(u) {
+        return (
+          /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(u) ||
+          /\/\/upload\.wikimedia\.org\//.test(u)
+        );
+      }
+
+      function searchTerm(u) {
+        try {
+          return new URL(u).searchParams.get("search");
+        } catch {
+          return null;
+        }
+      }
+
+      async function commonsSearch(term) {
+        const api = new URL("https://commons.wikimedia.org/w/api.php");
+        Object.entries({
+          action: "query",
+          format: "json",
+          origin: "*",
+          generator: "search",
+          gsrsearch: `filetype:bitmap ${term}`,
+          gsrnamespace: "6",
+          gsrlimit: "5",
+          prop: "imageinfo",
+          iiprop: "url|mime",
+          iiurlwidth: "800",
+        }).forEach(([k, v]) => api.searchParams.set(k, v));
+        const r = await fetch(api);
+        const d = await r.json();
+        if (d.error) throw new Error(d.error.code);
+        const pages = Object.values(d.query?.pages || {}).sort(
+          (x, y) => x.index - y.index,
+        );
+        const hit = pages.find((p) =>
+          /^image\/(jpeg|png|webp)$/.test(p.imageinfo?.[0]?.mime || ""),
+        );
+        return hit ? hit.imageinfo[0].thumburl || hit.imageinfo[0].url : "";
+      }
+
+      async function resolveImage(url) {
+        if (!url) return "";
+        if (isDirectImage(url)) return url;
+        const term = searchTerm(url);
+        if (!term) return "";
+        const cached = localStorage.getItem(IMG_CACHE + term);
+        if (cached !== null) return cached;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const found = await commonsSearch(term);
+            localStorage.setItem(IMG_CACHE + term, found);
+            return found;
+          } catch {
+            await new Promise((r) => setTimeout(r, 2000)); // API busy / rate limited
+          }
+        }
+        return ""; // not cached, so a reload tries again
+      }
+
+      function setMedia(fig, src, alt) {
+        if (src) {
+          const img = new Image();
+          img.alt = alt;
+          img.decoding = "async";
+          img.onload = () => fig.replaceChildren(img);
+          img.onerror = () => {
+            fig.textContent = "No photo found";
+          };
+          img.src = src;
+        } else {
+          fig.textContent = "No photo found";
+        }
+      }
+
+      // Resolve one at a time to stay under the Commons API rate limit.
+      async function loadImages() {
+        const figs = $cards.querySelectorAll(".media");
+        for (let i = 0; i < items.length; i++) {
+          const src = await resolveImage(items[i].image_url);
+          setMedia(figs[i], src, `${items[i].name_en} nigiri`);
+        }
+      }
+
+      function render() {
+        $cards.innerHTML = items
+          .map(
+            (it, idx) => `
         <article class="card" data-idx="${idx}" tabindex="0"
                  aria-label="${esc(it.name_en)}, ${esc(it.name_ja_furigana)}, ${it.price_jpy} yen">
           <figure class="media">Loading photo…</figure>
-          <div class="num">${esc(it.id.replace('nigiri_', 'NO. '))}</div>
+          <div class="num">${esc(it.id.replace("nigiri_", "NO. "))}</div>
           <h2 class="ja" lang="ja">${rubyHTML(it.name_ja, it.name_ja_furigana)}</h2>
           <div class="zh" lang="zh-Hant-TW">${esc(it.name_zh_tw)}</div>
           <div class="en" lang="en">${esc(it.name_en)}</div>
           <div class="foot">
-            <span class="price">¥${Number(it.price_jpy).toLocaleString('ja-JP')}<small>税込</small></span>
+            <span class="price">¥${Number(it.price_jpy).toLocaleString("ja-JP")}<small>税込</small></span>
             <span class="speak">
-              ${Object.entries(LANGS).map(([k, l]) =>
-                `<button type="button" data-lang="${k}" title="Speak (${l.code})" aria-label="Speak in ${l.code}">🔊${l.label}</button>`
-              ).join('')}
+              ${Object.entries(LANGS)
+                .map(
+                  ([k, l]) =>
+                    `<button type="button" data-lang="${k}" title="Speak (${l.code})" aria-label="Speak in ${l.code}">🔊${l.label}</button>`,
+                )
+                .join("")}
             </span>
           </div>
-          ${it.image_url ? `<a class="photo" href="${esc(it.image_url)}" target="_blank" rel="noopener">Find photos ↗</a>` : ''}
-        </article>`).join('');
-      updateButtons();
-      loadImages();
-    }
+        </article>`,
+          )
+          .join("");
+        updateButtons();
+        loadImages();
+      }
 
-    // Disable buttons for languages the browser has no voice for (once voices are known).
-    function updateButtons() {
-      if (!synth) return;
-      if (!voices.length) return;
-      document.querySelectorAll('.speak button').forEach(b => {
-        const ok = !!pickVoice(LANGS[b.dataset.lang].code);
-        b.disabled = !ok;
-        if (!ok) b.title = `No ${LANGS[b.dataset.lang].code} voice installed`;
-      });
-    }
+      // Disable buttons for languages the browser has no voice for (once voices are known).
+      function updateButtons() {
+        if (!synth) return;
+        if (!voices.length) return;
+        document.querySelectorAll(".speak button").forEach((b) => {
+          const ok = !!pickVoice(LANGS[b.dataset.lang].code);
+          b.disabled = !ok;
+          if (!ok) b.title = `No ${LANGS[b.dataset.lang].code} voice installed`;
+        });
+      }
 
-    $cards.addEventListener('click', e => {
-      const btn = e.target.closest('.speak button');
-      const card = e.target.closest('.card');
-      if (!card || e.target.closest('a')) return;
-      const item = items[card.dataset.idx];
-      const lang = btn ? btn.dataset.lang : 'ja';
-      synth && synth.cancel();
-      speak(speechText(item, lang), lang, card);
-    });
-
-    $cards.addEventListener('keydown', e => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) {
-        e.preventDefault();
-        const item = items[e.target.dataset.idx];
+      $cards.addEventListener("click", (e) => {
+        const btn = e.target.closest(".speak button");
+        const card = e.target.closest(".card");
+        if (!card || e.target.closest("a")) return;
+        const item = items[card.dataset.idx];
+        const lang = btn ? btn.dataset.lang : "ja";
         synth && synth.cancel();
-        speak(speechText(item, 'ja'), 'ja', e.target);
+        speak(speechText(item, lang), lang, card);
+      });
+
+      $cards.addEventListener("keydown", (e) => {
+        if (
+          (e.key === "Enter" || e.key === " ") &&
+          e.target.classList.contains("card")
+        ) {
+          e.preventDefault();
+          const item = items[e.target.dataset.idx];
+          synth && synth.cancel();
+          speak(speechText(item, "ja"), "ja", e.target);
+        }
+      });
+
+      let playing = false;
+      document.getElementById("playAll").addEventListener("click", async () => {
+        if (!synth) return;
+        synth.cancel();
+        playing = true;
+        const cards = $cards.querySelectorAll(".card");
+        for (let i = 0; i < items.length && playing; i++) {
+          cards[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+          await speak(speechText(items[i], "ja"), "ja", cards[i]);
+          await new Promise((r) => setTimeout(r, 250));
+        }
+        playing = false;
+      });
+
+      document.getElementById("stop").addEventListener("click", () => {
+        playing = false;
+        synth && synth.cancel();
+      });
+
+      if (synth) {
+        const loadVoices = () => {
+          voices = synth.getVoices();
+          updateButtons();
+        };
+        loadVoices();
+        synth.addEventListener("voiceschanged", loadVoices);
+      } else {
+        showNotice(
+          "This browser does not support speech synthesis (text-to-speech).",
+        );
+        document.getElementById("playAll").disabled = true;
+        document.getElementById("stop").disabled = true;
       }
-    });
 
-    let playing = false;
-    document.getElementById('playAll').addEventListener('click', async () => {
-      if (!synth) return;
-      synth.cancel();
-      playing = true;
-      const cards = $cards.querySelectorAll('.card');
-      for (let i = 0; i < items.length && playing; i++) {
-        cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        await speak(speechText(items[i], 'ja'), 'ja', cards[i]);
-        await new Promise(r => setTimeout(r, 250));
-      }
-      playing = false;
-    });
-
-    document.getElementById('stop').addEventListener('click', () => {
-      playing = false;
-      synth && synth.cancel();
-    });
-
-    if (synth) {
-      const loadVoices = () => { voices = synth.getVoices(); updateButtons(); };
-      loadVoices();
-      synth.addEventListener('voiceschanged', loadVoices);
-    } else {
-      showNotice('This browser does not support speech synthesis (text-to-speech).');
-      document.getElementById('playAll').disabled = true;
-      document.getElementById('stop').disabled = true;
-    }
-
-    fetch(DATA_URL)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { items = d.items || []; render(); })
-      .catch(err => showNotice(`Could not load ${DATA_URL} (${err.message}). Open this page through a web server, not file://.`));
-  </script>
-</body>
+      fetch(DATA_URL)
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then((d) => {
+          items = d.items || [];
+          render();
+        })
+        .catch((err) =>
+          showNotice(
+            `Could not load ${DATA_URL} (${err.message}). Open this page through a web server, not file://.`,
+          ),
+        );
+    </script>
+  </body>
 </html>
