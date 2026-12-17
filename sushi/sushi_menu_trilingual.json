@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+      "id": "nigiri_01",
+      "name_ja": "赤海老",
+      "name_ja_furigana": "あかえび",
+      "name_zh_tw": "天使紅蝦",
+      "name_en": "Red Shrimp",
+      "price_jpy": 440,
+      "image_url": "https://kouragumi.itembox.cloud/product/014/000000001468/000000001468-01.jpg?size=l&w=ODAw&t=20230925105958"
+    },
+    {
+      "id": "nigiri_02",
+      "name_ja": "鯛",
+      "name_ja_furigana": "たい",
+      "name_zh_tw": "真鯛",
+      "name_en": "Red Sea Bream",
+      "price_jpy": 550,
+      "image_url": "https://sushiwalker.com/wp-content/uploads/pb_tai1.jpg"
+    },
+    {
+      "id": "nigiri_03",
+      "name_ja": "ブリ",
+      "name_ja_furigana": "ぶり",
+      "name_zh_tw": "鰤魚／油甘魚",
+      "name_en": "Yellowtail",
+      "price_jpy": 550,
+      "image_url": "https://t4.ftcdn.net/jpg/03/88/60/67/360_F_388606707_gzY8ZZtDK8VZncYJ1aF4fieSjiV5zOjW.jpg"
+    },
+    {
+      "id": "nigiri_04",
+      "name_ja": "甘エビ",
+      "name_ja_furigana": "あまえび",
+      "name_zh_tw": "甜蝦",
+      "name_en": "Sweet Shrimp",
+      "price_jpy": 550,
+      "image_url": "https://sushiwalker.com/wp-content/uploads/pb_amaebi1.jpg"
+    },
+    {
+      "id": "nigiri_05",
+      "name_ja": "ホタテ",
+      "name_ja_furigana": "ほたて",
+      "name_zh_tw": "帆立貝／扇貝／帶子",
+      "name_en": "Scallop",
+      "price_jpy": 550,
+      "image_url": "https://sushiwalker.com/wp-content/uploads/pb_hotate1.jpg"
+    },
+    {
+      "id": "nigiri_06",
+      "name_ja": "イカ",
+      "name_ja_furigana": "いか",
+      "name_zh_tw": "魷魚",
+      "name_en": "Squid",
+      "price_jpy": 660,
+      "image_url": "https://sushiwalker.com/wp-content/uploads/pb_ika1.jpg"
+    },
+    {
+      "id": "nigiri_07",
+      "name_ja": "縞鯵",
+      "name_ja_furigana": "しまあじ",
+      "name_zh_tw": "竹莢魚／深海池魚",
+      "name_en": "Striped Jack",
+      "price_jpy": 660,
+      "image_url": "https://ascii.jp/img/2021/10/13/3269379/l/dd6f5c0dba38a63b.jpg"
+    },
+    {
+      "id": "nigiri_08",
+      "name_ja": "鮪・赤身",
+      "name_ja_furigana": "まぐろ・あかみ",
+      "name_zh_tw": "金槍魚赤身／吞拿魚赤身",
+      "name_en": "Lean Tuna",
+      "price_jpy": 660,
+      "image_url": "https://prcdn.freetls.fastly.net/release_image/49164/592/49164-592-917f44def82b470180ac84365c33db86-1000x575.jpg"
+    },
+    {
+      "id": "nigiri_09",
+      "name_ja": "金目鯛",
+      "name_ja_furigana": "きんめだい",
+      "name_zh_tw": "金目鯛",
+      "name_en": "Splendid Alfonsino",
+      "price_jpy": 770,
+      "image_url": "https://sushi.zukan-bouz.com/img/Sushi/325/Thumb630/kinmedaikawasimonigiri.jpg"
+    },
+    {
+      "id": "nigiri_10",
+      "name_ja": "鰻",
+      "name_ja_furigana": "うなぎ",
+      "name_zh_tw": "鰻魚",
+      "name_en": "Freshwater Eel",
+      "price_jpy": 880,
+      "image_url": "https://www.kurasushi.co.jp/upload/4e7f2a72a5b564e7a765ac298b72c924dd21f4ae.png"
+    },
+    {
+      "id": "nigiri_11",
+      "name_ja": "ひらめ",
+      "name_ja_furigana": "ひらめ",
+      "name_zh_tw": "比目魚",
+      "name_en": "Olive Flounder",
+      "price_jpy": 990,
+      "image_url": "https://sushi-yanagi.co.jp/wp-content/uploads/2021/04/gaer4a34.jpg"
+    },
+    {
+      "id": "nigiri_12",
+      "name_ja": "穴子",
+      "name_ja_furigana": "あなご",
+      "name_zh_tw": "星鰻",
+      "name_en": "Conger Eel",
+      "price_jpy": 990,
+      "image_url": "https://media.delishkitchen.tv/article/1875/5jgyq4mh795.jpeg?version=1666679386"
+    },
+    {
+      "id": "nigiri_13",
+      "name_ja_furigana": "えんがわ",
+      "name_zh_tw": "比目魚裙邊",
+      "name_en": "Flounder Fin (Engawa)",
+      "price_jpy": 1100,
+      "image_url": "https://media.delishkitchen.tv/article/883/pnsu3i7bqpr.jpeg?version=1648633113"
+    },
+    {
+      "id": "nigiri_14",
+      "name_ja": "肉寿司・牛",
+      "name_ja_furigana": "にくずし・ぎゅう",
+      "name_zh_tw": "和牛壽司",
+      "name_en": "Wagyu Beef Sushi",
+      "price_jpy": 1100,
+      "image_url": "https://sushiwalker.com/wp-content/uploads/pb_wagyu1.jpg"
+    },
+    {
+      "id": "nigiri_15",
+      "name_ja": "鮪・中とろ",
+      "name_ja_furigana": "まぐろ・ちゅうとろ",
+      "name_zh_tw": "中金槍魚腹／中吞拿魚大腹",
+      "name_en": "Medium Fatty Tuna (Chu-toro)",
+      "price_jpy": 1540,
+      "image_url": "https://fukuju-kinshicho.com/wp-content/uploads/2025/07/sushi.webp"
+    },
+    {
+      "id": "nigiri_16",
+      "name_ja": "車海老",
+      "name_ja_furigana": "くるまえび",
+      "name_zh_tw": "九節蝦",
+      "name_en": "Japanese Tiger Prawn",
+      "price_jpy": 1650,
+      "image_url": "https://sushi-yanagi.co.jp/wp-content/uploads/2023/06/abebac95a246bee30da196f1c45e0d14.jpg"
+    }
+  ]
+}
