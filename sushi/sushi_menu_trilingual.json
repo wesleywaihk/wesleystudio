@@ -14,7 +14,7 @@
       "name_ja": "鯛",
       "name_ja_furigana": "たい",
       "name_zh_tw": "真鯛",
-      "name_en": "Red Sea Bream",
+      "name_en": "Snapper / Red Sea Bream",
       "price_jpy": 550,
       "image_url": "https://sushiwalker.com/wp-content/uploads/pb_tai1.jpg"
     },
@@ -77,7 +77,7 @@
       "name_ja": "金目鯛",
       "name_ja_furigana": "きんめだい",
       "name_zh_tw": "金目鯛",
-      "name_en": "Splendid Alfonsino",
+      "name_en": "Goldeneye snapper / Splendid Alfonsino",
       "price_jpy": 770,
       "image_url": "https://sushi.zukan-bouz.com/img/Sushi/325/Thumb630/kinmedaikawasimonigiri.jpg"
     },
@@ -112,7 +112,7 @@
       "id": "nigiri_13",
       "name_ja_furigana": "えんがわ",
       "name_zh_tw": "比目魚裙邊",
-      "name_en": "Flounder Fin (Engawa)",
+      "name_en": "Flounder Fin / Engawa",
       "price_jpy": 1100,
       "image_url": "https://media.delishkitchen.tv/article/883/pnsu3i7bqpr.jpeg?version=1648633113"
     },
@@ -130,7 +130,7 @@
       "name_ja": "鮪・中とろ",
       "name_ja_furigana": "まぐろ・ちゅうとろ",
       "name_zh_tw": "中金槍魚腹／中吞拿魚大腹",
-      "name_en": "Medium Fatty Tuna (Chu-toro)",
+      "name_en": "Medium Fatty Tuna / Chu-toro",
       "price_jpy": 1540,
       "image_url": "https://date-wasabi.com/wp-content/uploads/2015/08/HonMaguro-Chutoro.jpg"
     },
